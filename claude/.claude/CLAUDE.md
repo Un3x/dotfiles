@@ -8,6 +8,7 @@
 
 - Never read, decrypt or print a secret (Rails credentials, ansible-vault, `.env` values, a token), not even through a check that prints only its length or shape: what a command reads stays in the transcript. Never connect to a server (`ssh`, `scp`, remote exec), with one exception: one read-only command line, written out in full, that reads no secret and chains nothing, shown to the user, who answers it with a go typed in this session. That go covers that line only; a similar one needs a new go. A subagent never takes the exception: it hands the command up. Otherwise hand the user the command and let them paste back what they choose. Public HTTP checks are fine.
 - A log command handed to the user takes a time window around the event (`grep -B 40 -A 5 "<hh:mm>"`), never a keyword filter: the filter drops the line that gives the cause.
+- A command handed to the user for a console or psql comes in short lines (under ~60 characters), each broken where the language accepts a newline (one keyword argument per line, one SQL clause per line): the terminal copy keeps a wrapped line's newline, which breaks the command mid-token.
 
 ## Commit Conventions
 
