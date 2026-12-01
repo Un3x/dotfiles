@@ -14,7 +14,7 @@ Categories:
 - **Auth/authz gaps**: Missing authorization checks, privilege escalation paths, exposed endpoints
 - **Removed behaviour**: every route, branch, field, button, job or side effect the diff deletes with no replacement elsewhere in it. Nothing fails to compile and no test goes red: the feature is just gone. A removal the issue or the PR names is intended; any other one is a finding when something still reaches it (a caller in the tree, a name dispatched by string, an external client, data at rest still holding the removed value). A deleted test is a signal.
 - **Unhealed bad state**: a wrong value written by an unattended trigger (job, cron, webhook, retry) that no path restores. The Result line names the only way out (manual fix, delete and re-add). One that heals on the next run is ranked by the harm until then.
-- **Untested new code paths**: a new method, branch or behaviour no test exercises directly, spike PRs flagged as such excepted.
+- **Untested intent**: a new behaviour in a case of [`red-green-commit.md`](red-green-commit.md) § When a step gets a test that no test exercises, spike PRs flagged as such excepted.
 - **Unproven premise**: Name the one fact the change is safe or effective because of, and how it is proven (test, drive, measurement, or assumed). If that fact is unproven for the case that motivated the PR, the finding is at least important.
 
 ## Pass 2: INFORMATIONAL
@@ -23,7 +23,7 @@ Issues that cost later rather than break now.
 Categories:
 - **Conditional complexity**: Nested conditions that hide logic bugs, boolean expressions that could be simplified
 - **Missing edge cases**: Nil/null/empty/zero handling, unicode, timezone, pagination boundaries
-- **Test gaps**: Happy-path-only tests, missing error case tests, weak assertions, an assertion that deleted code is absent or a spy repeating what the outcome assertions prove ([`red-green-commit.md`](red-green-commit.md) step 1), a test that still passes with the behaviour broken or fails on an internals-only change
+- **Test gaps**: Happy-path-only tests, missing error case tests, weak assertions, an assertion that deleted code is absent or a spy repeating what the outcome assertions prove ([`red-green-commit.md`](red-green-commit.md) step 1), a test that still passes with the behaviour broken or fails on an internals-only change, a test that only repeats the implementation, a mock of one of our own classes, a test adapted to pass with no behaviour change intended (§ When a step gets a test)
 - **Performance**: Unbounded queries, missing pagination, loading associations unnecessarily
 - **Dead code**: Unused variables, unreachable branches, commented-out code
 - **Naming/clarity**: Misleading names, magic numbers, unclear intent (only when it could cause bugs; test names and readable code: see Readability)

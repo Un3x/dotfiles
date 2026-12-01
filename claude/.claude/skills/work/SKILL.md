@@ -20,7 +20,7 @@ The project lead session runs in the repo with the vault protocol and the projec
 | a PR with a human review: ours reviewed by a teammate or the user, or a teammate's the user reviewed | `/learn <PR>`, in session | the kept rules applied, the ledger updated |
 | the EA's Monday brief | do `~/.claude/skills/clean/SKILL.md` for `.notes/`, `/verify maintain` in a subagent, `/learn since <last Monday>` up to its step 5 | the outcomes and the table in the brief's Result |
 | drift suspected in the verify map | `/verify maintain`, subagent | outcome in the check-in |
-| a settled ask that ends in a PR, with no issue: an EA brief, a chore | one subagent follows `/ship-issue` with the ask in place of the issue and plan: worktree branch, tests where the change can be tested (else the proof the ask names), PR, review loop (`ship-issue/review-loop.md`); never in session | PR reviewed and fixed by that subagent → merge per § Human gates; one subagent owns the PR, so none leaves unreviewed |
+| a settled ask that ends in a PR, with no issue: an EA brief, a chore | one subagent follows `/ship-issue` with the ask in place of the issue and plan: worktree branch, tests where `red-green-commit.md` § When a step gets a test calls for one (else the proof the ask names), PR, review loop (`ship-issue/review-loop.md`); never in session | PR reviewed and fixed by that subagent → merge per § Human gates; one subagent owns the PR, so none leaves unreviewed |
 | an explicit command | as given; one that opens a PR takes the row above | — |
 
 ## Human gates

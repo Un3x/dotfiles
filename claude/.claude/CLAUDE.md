@@ -50,6 +50,7 @@ Every message that ends a turn, from any session that talks to Thomas. A subagen
 - When two implementations are the same size, prefer the one with better edge-case handling.
 - Never lazy about: trust-boundary validation, error handling that prevents data loss, security, accessibility for an app's users (a tool only Thomas uses needs none), anything explicitly requested. Minimal means less code, not less correct or less readable.
 - Any push landing on the default branch without a PR review gets a fresh-eyes review subagent before the done report.
+- Tests: write one only when it carries intent from outside the code; an existing test that breaks with no behaviour change intended is reported, never adapted to pass. The rule: `~/.claude/skills/red-green-commit.md` § When a step gets a test.
 - Splitting work into issues/PRs: vertical slices, one story per PR — the grain is in `~/.claude/skills/slices.md`.
 
 ## Contradictions
