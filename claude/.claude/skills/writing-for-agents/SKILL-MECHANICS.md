@@ -20,3 +20,5 @@ The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split of
 ## Router skills
 
 When user-invoked skills multiply past what you can remember, that piled-up cognitive load is cured by a **router skill**: one user-invoked skill that names the others and when to reach for each, so the human has one skill to remember instead of many. It can only hint, never fire them: user-invoked skills have no description, so nothing but the human can reach them.
+
+A skill's name is never the name of a Claude Code built-in (`ship`, `ship-local`, `steward`, …). The built-in wins, and the personal skill does not load, with no warning (2.1.332 hid our `/ship`). After a Claude Code update, check that each of our skills still shows in the listing.
