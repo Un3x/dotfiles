@@ -1,10 +1,11 @@
 #!/bin/bash
 # SessionStart hook, user level: gives a session its role. The vault root gets the EA role (systems/ea-role.md);
 # a vault project folder gets the shared protocol; a repo whose .claude/project-lead names a vault project
-# folder gets the vault rules, the protocol and that project's vault CLAUDE.md.
+# folder gets the vault rules, the protocol and that project's vault CLAUDE.md. A lead's run (LEAD_RUN, set by the vault's systems/start-run.sh) gets none.
 M="$PWD/.claude/project-lead"
 VAULT="$HOME/Documents/mylife_in_a_vault"
 echo "This session runs on host $(hostname)."
+[ -n "$LEAD_RUN" ] && exit 0
 case "$HERDR_PANE_ID" in
     *:p1)
         if [ -f "$M" ]; then L="project manager"
