@@ -34,6 +34,6 @@ Each test:
 - goes through the public boundary (a use case, an endpoint, a CLI command, a module's public API), so it survives a refactor of the internals;
 - mocks only what crosses the system boundary (the network, a third-party service, the clock), never one of our own classes.
 
-For a risky case, the commit body lists the cases left untested, each with its why (the test names show the covered ones); the PR body lists both, for the user to validate.
+For a risky case, the commit body lists the cases left untested, each with why it is untested; a case is called « unchanged » only when the diff leaves its code path as it was. The test names show the covered ones; the PR body lists both, for the user to validate.
 
 An existing test that breaks with no behaviour change intended is reported in the PR body, with whether the test or the code is wrong; it is never adapted to pass. A test that only repeats the implementation is proposed for deletion in the PR body, never repaired.
