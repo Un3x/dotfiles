@@ -1,6 +1,6 @@
 ---
 name: ship-issue
-description: "Implement one planned issue: red-green-commit, proof through the verify map, PR, review loop. Run by a subagent that the project lead session spawns with `Run /ship-issue <ISSUE>`."
+description: "Implement one planned issue: red-green-commit, proof through the verify map, PR, review loop. Run by a run (`systems/start-run.sh`) or a subagent that the project lead session starts with `Run /ship-issue <ISSUE>`."
 ---
 
 Ships one issue of the project's tracker ([`../tracker.md`](../tracker.md)): its plan, implementation, PR and review loop.
