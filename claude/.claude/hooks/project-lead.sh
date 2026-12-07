@@ -6,7 +6,7 @@ M="$PWD/.claude/project-lead"
 VAULT="$HOME/Documents/mylife_in_a_vault"
 echo "This session runs on host $(hostname)."
 if [ -n "$LEAD_RUN" ]; then
-    [ -f "$M" ] && setsid "$(dirname "$(readlink -f "$0")")/worktree-sweep.sh" "$PWD" </dev/null >/dev/null 2>&1 &
+    { [ -f "$M" ] && setsid "$(dirname "$(readlink -f "$0")")/worktree-sweep.sh" "$PWD"; } </dev/null >/dev/null 2>&1 &
     exit 0
 fi
 case "$HERDR_PANE_ID" in
