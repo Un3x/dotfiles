@@ -9,6 +9,7 @@
 
 Kind: fills <system> | new system | isolated — <why, one line>   ← one-rule.md § What are we building
 Level: 1 | 2 | 3 — <the trigger that sets it>   ← one-rule.md § What level is it?
+Model: sonnet — <why it is easy>   ← only for an easy issue, see below
 
 ## Diagram
 <5-line ASCII of the flow: happy path + error path. So a reader grasps the change in a second — describe the design, never justify it.>
@@ -35,6 +36,7 @@ Flag: ...             ← only if you believe simple is insufficient (one senten
 - A screen with a mockup is built from the mockup: look at it (images, the mockup run) before writing the steps, and name it in the step. A difference from it goes under Questions, never a default component in its place. A screen the issue changes with no mockup goes back to `/challenge` (its Screen step): no `plan.md` is written, and the plan says so to the user.
 - Facts are looked up, never put under Questions ([`../challenge/SKILL.md`](../challenge/SKILL.md) § Rules); only decisions go to the user.
 - Lines with FIXME must be addressed when replanning.
+- **`Model: sonnet`** only when the issue is easy: one slice, a pattern the code already has, no question open, no migration, auth, payment or secret. Any doubt: no line, the run stays on the main model. A cheaper run that costs more rounds costs more in the end; quality comes first (Thomas, 2026-12-08).
 
 ## Design check
 

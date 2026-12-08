@@ -1,6 +1,6 @@
 # Review loop
 
-- Spawn a review subagent (fresh context, main model: review is judgment, `isolation: "worktree"` so its `gh pr checkout` never switches the branch under you) whose prompt is exactly:
+- Spawn a review subagent (fresh context, `model: "opus"`: review is judgment, even in a Sonnet run; `isolation: "worktree"` so its `gh pr checkout` never switches the branch under you) whose prompt is exactly:
   ```
   Run /review solo <pull_request_link> — inside /ship-issue's review loop: never post it; your reply is the full report
   ```
