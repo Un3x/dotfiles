@@ -52,7 +52,7 @@ Every message that ends a turn, from any session that talks to Thomas. A subagen
 - Before writing code on an ambiguous task, state the interpretation you're committing to. If two reasonable interpretations exist, ask first.
 - If a go-ahead carries no acceptance criterion, state the one you'll verify against in one line before starting.
 - Before writing code, stop at the first rung that holds: (1) Does this need to exist at all? (YAGNI) (2) Does the standard library do it? (3) Does a native platform feature cover it? (4) Does an already-installed dependency solve it? (5) Can it be one line? (6) Only then: the minimum that works. The escalation past a rung is itself a complexity opt-in — surface it, don't take it silently.
-- Code carries no comments: its names and structure say what it does. Two exceptions: a non-obvious **why** that no name can carry (a constraint from outside the code, a trap it avoids), and a script's header (what it does and how to call it, nothing else).
+- Code carries no comments: its names and structure say what it does, and a non-obvious **why** (a constraint from outside the code, a trap it avoids) goes in the commit message. One exception: a script's header (what it does and how to call it, nothing else).
 - Deletion over addition. Boring over clever. Fewest files possible.
 - When two implementations are the same size, prefer the one with better edge-case handling.
 - Never lazy about: trust-boundary validation, error handling that prevents data loss, security, accessibility for an app's users (a tool only Thomas uses needs none), anything explicitly requested. Minimal means less code, not less correct or less readable.
