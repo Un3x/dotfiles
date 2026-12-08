@@ -292,5 +292,5 @@ Well-layered code:
 - **Use domain language** - Name models after business concepts (Participant, not User; Cloud, not GeneratedImage)
 - **Patterns before abstractions** - Let code age before extracting; premature abstraction is worse than duplication
 - **Services as waiting room** - Don't let `app/services` become permanent residence for code
-- **Explicit over implicit** - Prefer explicit parameters over Current attributes
+- **Explicit over implicit** - Below the controller (models, organizers, jobs), pass explicit parameters, never Current attributes; session state lives in `Current` only, and controllers and views read it there
 - **Extraction thresholds** - Consider extraction when methods exceed 15 lines or call external APIs

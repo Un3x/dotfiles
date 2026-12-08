@@ -29,7 +29,7 @@ This review evaluates code against the principles from "Layered Design for Ruby 
 - **Patterns before abstractions** — let code age before extracting; premature abstraction is worse than duplication
 - **Services as waiting room** — `app/services` is temporary residence until proper abstractions emerge
 - **Domain logic stays in models** — avoid anemic models; services orchestrate, models know business rules
-- **Explicit over implicit** — prefer explicit parameters over Current attributes
+- **Explicit over implicit** — below the controller (models, organizers, jobs), pass explicit parameters, never Current attributes; session state lives in `Current` only, and controllers and views read it there
 - **Lower layers never depend on higher layers** — no reverse dependencies
 
 ## Process
