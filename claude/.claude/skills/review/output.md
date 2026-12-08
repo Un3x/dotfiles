@@ -66,13 +66,15 @@ Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket
 |---|---|---|
 | [mark] | [check] | [n, n] |
 
-Checked: [specs run and their result, what holds, the earlier round's fixes that hold]. Not checked: [what the review could not check: a screen not driven, a mockup not compared, a second opinion `not run — <reason>`].
+Checked: [about 15 words: the specs and their result, the screens driven, the earlier round's fixes that hold]. Not checked: [about 15 words: what the review could not check].
 
 | # | | Constat |
 |---|---|---|
 | [n] | **[Severity]** · [type] | [constat] |
 
 ## Details
+
+**Checked**: [everything the review ran or read, in full: specs and CI, each screen driven, audits, the second opinions and their status]. **Not checked**: [each thing it could not check, and why; a second opinion `not run — <reason>`].
 
 ### [n]. [the constat, cut to a title]
 **[Severity]** · [type] · [for `ask` and `rule`: the line or rule, quoted, and where it comes from]
