@@ -8,14 +8,14 @@ OWNER=${BASH_REMATCH[1]} REPO=${BASH_REMATCH[2]} NUMBER=${BASH_REMATCH[3]}
 PR=https://github.com/$OWNER/$REPO/pull/$NUMBER
 VISIBILITY=$(gh api "repos/$OWNER/$REPO" -q .visibility) || { echo "cannot read the visibility of $OWNER/$REPO" >&2; exit 1; }
 [ "$VISIBILITY" = public ] || exit 0
-SHA=$(grep -m1 -ioP 'Head:\W*\K[0-9a-f]{7}' "$REPORT") || { echo "no Head: SHA in $REPORT" >&2; exit 1; }
+SHA=$(head -3 "$REPORT" | grep -m1 -oP '/commits?/\K[0-9a-f]{7}') || { echo "no commit link in the header of $REPORT" >&2; exit 1; }
 NAME=$(echo "$OWNER-$REPO-$NUMBER-$SHA-$(date +%H%M%S)" | tr 'A-Z' 'a-z')
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 # The page is public: repo paths become relative, then any other local path or capture blocks the publish.
 sed -E -e "${CHECKOUT:+s#$CHECKOUT/##g}" -e 's#/home/[^/]+/[^ |)`]*/worktrees/[^/ |)`]+/##g' \
-  -e 's# · Capture: [^·|]*##g' -e '/^[[:space:]-]*Capture:/d' "$REPORT" > "$TMP/$NAME.md"
-if LEAK=$(grep -nE '/tmp/|/home/|~/|\$HOME|/Users/|/root/|Capture:' "$TMP/$NAME.md"); then
+  -e 's# · Capture ?: [^·|]*##g' -e '/^[[:space:]-]*Capture ?:/d' "$REPORT" > "$TMP/$NAME.md"
+if LEAK=$(grep -nE '/tmp/|/home/|~/|\$HOME|/Users/|/root/|Capture ?:' "$TMP/$NAME.md"); then
   echo "local path left, nothing published:" >&2; echo "$LEAK" >&2; exit 1
 fi
 TITLE=$(head -1 "$TMP/$NAME.md" | sed 's/^#* *//; s/&/\&amp;/g; s/</\&lt;/g')

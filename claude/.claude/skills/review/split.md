@@ -4,14 +4,14 @@ The default `/review`: one agent carrying every pass gives the last ones less at
 
 ## Steps
 
-1. **Gather the diff** as in `SKILL.md` step 1. A PR is checked out here (`gh pr checkout`), before anything starts. Fix the range every specialist reviews: `main...HEAD`, the latest round's `Head:` onwards, or the files given. Done when the tree and the range are set.
+1. **Gather the diff** as in `SKILL.md` step 1. A PR is checked out here (`gh pr checkout`), before anything starts. Fix the range every specialist reviews: `main...HEAD`, the latest round's `Commit:` onwards, or the files given. Done when the tree and the range are set.
 2. **Launch in parallel, in the background** (when this review runs in a subagent: one after the other, in the foreground, since a subagent that waits on a background run ends its turn):
    - Codex, as in `SKILL.md` step 4, without its checkout.
    - One subagent per specialist below, on the model this session runs on. Prompt exactly `Read ~/.claude/skills/review/split.md § Specialists, then review <target> on <range> as the <name> specialist. Never edit code.` plus the earlier rounds when there are some.
 
    Done when all are launched.
-3. **Merge**, the coordinator's job, as `SKILL.md` step 7 does for Codex. Wait for every report; a specialist that fails or times out is `not run — <reason>`. Each finding is verified against the code at the bar of its pass. That means a failure scenario for a `bug`, `test` or `ask` row, the who-holds-what for `design`, a cost for `simplicity`, and a reading cost for `readability`. Several instances of one kind of bug become one row with its `Class:`. A bug in unchanged code is a `pre-existing` row. A rejected finding keeps its one-line rebuttal in § Second opinions. Done when every finding is kept, merged or rebutted.
-4. **Report** as `SKILL.md` steps 8 and 9. The layered-rails findings are `design` rows of the Design specialist; the Layered rails line is left out. The last line reads `Specialists: <name> <raised>/<kept>, …` (or `not run — <reason>`), so the harness can count who found what. Done when the report is written.
+3. **Merge**, the coordinator's job, as `SKILL.md` step 7 does for Codex. Wait for every report; a specialist that fails or times out is `not run — <reason>`. Each finding is verified against the code at the bar of its pass. That means a failure scenario for a `bug`, `test` or `ask` row, the who-holds-what for `design`, a cost for `simplicity`, and a reading cost for `readability`. Several instances of one kind of bug become one row with its `Class:`. A bug in unchanged code is a `pre-existing` row. A rejected finding keeps its one-line rebuttal under § Fixed and rejected. Done when every finding is kept, merged or rebutted.
+4. **Report** as `SKILL.md` steps 8 and 9. The layered-rails findings are `design` rows of the Design specialist; its count goes on the `Sources:` line with each specialist's (`<name> <raised>/<kept>`); a specialist `not run — <reason>` goes on the `Not checked:` line. Done when the report is written.
 
 ## Specialists
 

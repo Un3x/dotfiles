@@ -8,10 +8,11 @@ Issues that will break production, lose data, or create security holes.
 Categories:
 - **SQL safety**: Raw queries, missing indexes on new columns, N+1 queries, missing transactions where needed
 - **Race conditions**: TOCTOU bugs, concurrent access without locking, shared mutable state
-- **Trust boundaries**: User input flowing into queries/commands without validation, LLM output treated as trusted, external API responses used without verification
+- **Trust boundaries** (with Auth/authz gaps, a `security` finding): User input flowing into queries/commands without validation, LLM output treated as trusted, external API responses used without verification
 - **Silent failures**: Bare rescue/catch blocks, swallowed errors, missing error handling on external calls. An HTTP client that only reports a non-2xx (Sentry, log) and neither raises nor returns a failure: its caller goes on as if the call succeeded.
 - **Data loss**: Destructive migrations without backfill, cascade deletes, missing null checks on critical paths
 - **Auth/authz gaps**: Missing authorization checks, privilege escalation paths, exposed endpoints
+- **Personal data**: personal data (a name, an email, an address, an identifier, a document) that the diff shows to someone who should not see it, writes to a log or an error report, sends to a third party, or keeps with no end; a `personal data` finding
 - **Removed behaviour**: every route, branch, field, button, job or side effect the diff deletes with no replacement elsewhere in it. Nothing fails to compile and no test goes red: the feature is just gone. A removal the issue or the PR names is intended; any other one is a finding when something still reaches it (a caller in the tree, a name dispatched by string, an external client, data at rest still holding the removed value). A deleted test is a signal.
 - **Unhealed bad state**: a wrong value written by an unattended trigger (job, cron, webhook, retry) that no path restores. The Result line names the only way out (manual fix, delete and re-add). One that heals on the next run is ranked by the harm until then.
 - **Untested intent**: a new behaviour in a case of [`red-green-commit.md`](red-green-commit.md) § When a step gets a test that no test exercises, spike PRs flagged as such excepted.

@@ -1,20 +1,20 @@
 # Output format
 
-The review is one list of findings, every one proven (`SKILL.md` § Rules), ranked by severity, most severe first. It goes on GitHub as one review, the same shape whether it was asked for or triggered automatically: the automatic one only keeps the `critical` and `important` findings, and is posted only when one is left. Its reader is the author or the next agent, who finds the fix on their own.
+## Contents
+- The report: one report for every reader
+- Severity, Type, Check
+- Constat
+- Verdict
+- Language
+- Template
+- Links
+- Posted on the PR
 
-A finding lives where its reader meets it:
+## The report
 
-- **Summary findings**, the high-level ones: `ask`, `design`, `rule`, `pre-existing`. They go in the review's body.
-- **Line findings**, the code-level ones: `bug`, `test`, `simplicity`, `readability`. Each goes as a comment on its first `Where:` line; one whose line is not in the diff goes in the body with the summary findings.
+One report, whatever its sources: Codex, layered-rails, the specialists and the local passes merge into one list, with no section per source. Every finding is proven (`SKILL.md` § Rules) and numbered from 1, most severe first; a new round numbers again from 1. The report is read in three places, from the same file: the local report (the Inbox item, the brief's `## Result`, the round file of `/ship-issue`), the full review page, and the comment on the PR, which is the report's **TL;DR**: everything above § Details. Its reader decides at a glance whether to dig in, then an agent gets « handle items 3 and 5 »: the numbers are the same everywhere.
 
-Each says what is wrong. It may end with a direction in a few plain words (when there are two ways, joined by « or ») (« Deleting the rules from there would solve it », « Inverting the dependency would comply with X »), never code: a way to go, not the fix.
-
-A **capture** goes with a finding when it shows its constat faster than words, cropped to what it shows:
-
-- **Seen on screen**: a UI bug, a broken layout, a wrong text or state, a screen the PR changes where it should stay the same, captured in the review's own drive of the app.
-- **Visual direction**: the screen or pattern the app already shows (« comme sur les pages « modifier » »).
-
-An ask delivered on a screen gets one capture of that screen, kept in the local report. On the PR, the captures of a posted finding, of either kind above, go in one comment right after the review, in its language, attached with the `gh-image` skill (a review takes no attachment). Above each capture, one line of text: the finding it belongs to, named by its `path:line` or its number in the body's table, then what the screen shows (the page, the action done, the browser). The finding's sentence stays in the review, where its reader already has it. With no such capture, no comment is posted.
+A **capture** goes with a finding when it shows its constat faster than words, cropped to what it shows: **seen on screen** (a UI bug, a broken layout, a wrong text or state, a screen the PR changes where it should stay the same, from the review's own drive of the app) or **visual direction** (the screen or pattern the app already shows). An ask delivered on a screen gets one capture of that screen. Captures stay in the local report, on the item's `Capture:` line; on the PR, the captures of a posted review go in one comment right after it, attached with the `gh-image` skill, one line above each: the finding's number, then what the screen shows (the page, the action done, the browser). With no capture, no comment.
 
 ## Severity
 
@@ -26,11 +26,25 @@ A missing announcement (changelog, release note, doc) ranks by what it announces
 
 ## Type
 
-One of: `ask` (a line of the ask missing, deviating or unclear, or an extra that crosses a limit), `bug`, `test`, `design`, `simplicity`, `readability`, `rule` (a written rule the diff breaks), `pre-existing` (a bug in code the diff did not change, left out of the verdict).
+One of: `ask` (a line of the ask missing, deviating or unclear, or an extra that crosses a limit), `bug`, `test`, `design`, `simplicity`, `readability`, `rule` (a written rule the diff breaks), `security` (a finding of `review-checklist.md`'s trust boundaries or authorization), `personal data` (its personal data category), `pre-existing` (a bug in code the diff did not change, left out of the verdict and the checks).
+
+## Check
+
+The TL;DR opens on five checks, each one row: its mark first, its name, the numbers of its findings.
+
+| Check | Its findings |
+|---|---|
+| Alignment: the solution answers the problem described | `ask` |
+| Logic: no bug, tests that protect | `bug`, `test` |
+| Code review: design, rules, simplicity, readability | `design`, `rule`, `simplicity`, `readability` |
+| Security | `security` |
+| RGPD: personal data | `personal data` |
+
+Mark: ✅ no finding · ⚠️ only `minor` ones · ❌ at least one `critical` or `important` · — not checked (Alignment when no ask was found).
 
 ## Constat
 
-The **wait-what** pitch of the finding, written for the PR's author (who may be the PO, not a developer): the risk, not its proof: what can happen, when, and what the user gets, in one sentence of about 20 words, a little context, in ASD-STE100 Simplified Technical English, in the words of the repo's `GLOSSARY.md` when it has one (`GLOSSARY-MAP.md` leads to the right one). It names the behaviour a user or a developer meets: names from the product (an app, a screen, an endpoint) but no code names (a constant, a field, a method), no quotes from the spec or the code, and no proof (timings, config, values, error text): they go in the finding's posted `Details` block. Reread each constat as the author before posting: a sentence that needs the code to be understood is rewritten. A finding that only exists in the code (a missing index, an unrelated reformatting) names the screen, the data or the change it touches. A `rule` finding quotes the rule, never its file. File paths live in § Details, the fix with the author.
+The **wait-what** pitch of the finding, written for the PR's author (who may be the PO, not a developer): the risk, not its proof: what can happen, when, and what the user gets, in one sentence of about 20 words, a little context, in ASD-STE100 Simplified Technical English, in the words of the repo's `GLOSSARY.md` when it has one (`GLOSSARY-MAP.md` leads to the right one). It names the behaviour a user or a developer meets: names from the product (an app, a screen, an endpoint), no code names, no quotes, no proof: they go in § Details. Reread each constat as the author: a sentence that needs the code to be understood is rewritten. A finding that only exists in the code names the screen, the data or the change it touches.
 
 ## Verdict
 
@@ -38,52 +52,64 @@ From the findings, `pre-existing` left out; the first that matches: `needs rethi
 
 ## Language
 
-Constats and placeholders are in the project language. In the local report, the labels, type words, severity words, verdict words, `Ask:` marks and `not run` stay as written below, since `/ship-issue` reads it by them; the posted review translates them (FR: `Ask:` → `Demande :`, `Ask delivered:` → `Demande réalisée : oui | non | partielle`, `Note:` → `Commentaire :`, `Direction:` → `Piste de correction :`, `Reproduce:` → `Reproduire :`, `Details` → `Détails`, `Where:` → `Où :`, `Result:` → `Résultat :`, `Class:` → `Classe :`). A link is always whole: a PR, an issue or a URL in full; a rule's file by its full path.
+The whole report is in the project language, labels included, since one file is read everywhere. The English words below are the canonical ones: `file_review_request` takes the verdict in them, and an agent reading a round file maps the report's words back to them. FR: verdicts `needs rethink` → « À repenser », `fix first` → « À corriger d'abord », `clean up first` → « À nettoyer d'abord », `ship it` → « Prête » · severities « Critique », « Important », « Mineur » · types « demande », « bug », « test », « conception », « simplicité », « lisibilité », « règle », « sécurité », « données personnelles », « préexistant » · checks « Alignement », « Logique », « Revue de code », « Sécurité », « RGPD » · labels `Review` → « Revue », `Commit` → « Commit », `Ticket` → « Ticket », `delivered` → « livré », `partial` → « en partie », `off-target` → « à côté », `Round` → « Tour », `Checked` → « Vérifié », `Not checked` → « Pas vérifié », `Reproduce` → « Reproduire », `Result` → « Résultat », `Expected` → « Attendu », `Class` → « Classe », `Where` → « Où », `Direction` → « Piste », `Capture` → « Capture », `Details` → « Détails », `Fixed and rejected` → « Corrigé et écarté », `Fixed since round N` → « Corrigé depuis le tour N », `Rejected` → « Écarté », `Full review` → « Revue complète », `Check` → « Contrôle », `Findings` → « Points », `Constat` → « Constat », `Sources` → « Sources ». `Author:` stays in English: the Inbox reads it.
 
-## Local report
+## Template
 
-Every finding. § Second opinions stays off the GitHub review; only the full review page shows it. A section with nothing in it is left out. The data flow diagram of step 8 is a working tool, not part of the report.
+A section with nothing in it is left out. The data flow diagram of step 8 is a working tool, not part of the report.
 
 ```
-## Code Review: [PR title or branch] — [verdict]
-Author: [PR author login, or the branch owner] · Model: [the model this review ran on] · Head: [the commit SHA reviewed]
-Ask: [ISSUE-ID and title, or "no source found"] — delivered | partial | off-target · Capture: [path, when delivered on a screen]
-Note: [what the review could not check, or left out]
+## Review: [PR title or branch] — [Verdict]
+Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket: [[ID]]([its URL]), [the part of it this PR delivers] — [delivered | partial | off-target] · Round [n]
 
-### Summary
-| # | Severity | Type | Constat |
-|---|---|---|---|
-| [n] | [critical / important / minor] | [type] | [constat] |
+| | Check | Findings |
+|---|---|---|
+| [mark] | [check] | [n, n] |
 
-### Lines
-| # | Severity | Type | Where | Constat |
-|---|---|---|---|---|
-| [n] | [severity] | [type] | [path:line] | [constat, then its direction if any] |
+Checked: [specs run and their result, what holds, the earlier round's fixes that hold]. Not checked: [what the review could not check: a screen not driven, a mockup not compared, a second opinion `not run — <reason>`].
 
-### Details
-[n]. [the line of finding n's type, below]
+| # | | Constat |
+|---|---|---|
+| [n] | **[Severity]** · [type] | [constat] |
 
-### Second opinions
-Codex: effort [rung] ([the signals, or "none"]) · Rejected: [finding — why] (or: not run — <reason>)
-Layered rails: Rejected: [finding — why] (or: not run — <reason>; left out when the app is not Rails)
+## Details
+
+### [n]. [the constat, cut to a title]
+**[Severity]** · [type] · [for `ask` and `rule`: the line or rule, quoted, and where it comes from]
+
+[the body of its type, below]
+
+Where:
+- [what this place does in the story]: [link]
+
+Direction: [a way to go, in a few plain words, never code; two ways joined by « or »]
+Capture: [path]
+
+## Fixed and rejected
+**Fixed since round [n-1]**: [each earlier finding now fixed, in a few words].
+**Rejected**: [each finding a second opinion or a specialist raised and the review rejected, then why, in one line].
+
+Sources: [Codex, layered-rails, each specialist: <raised>/<kept>]
 ```
 
-Findings are numbered once across both tables, most severe first. Details item N is finding N, in the line of its type, then `Capture: [path]` per capture:
+The `Sources:` line is for the harness, which counts who found what; it is the report's last line.
 
-- `bug`, `test`, `pre-existing`: `Reproduce: [steps] · Result: [what happens, against what should] · Class: [the kind of bug, when the diff holds several instances] · Where: [path:line, path:line]`
-- `design`: `[who decides or holds what today] · [who should] · [what disappears if it moves] · Where: [path:line]`, the first three in plain words, no code names
-- `simplicity`, `readability`: `[what it costs] · Where: [path:line]`
-- `rule`: `[the rule, quoted] — [its file] · Where: [path:line]`
-- `ask`: `[the ask line] — missing | deviates: [how] | extra: [the limit it crosses] · Result: [what the user gets]`, or `[the ask line] — unclear: [what would settle it]`
+`minor` rows and titles take no bold. With no ask found, the `Ticket:` part says « no source found ». The body, by type:
+
+- `bug`, `test`, `pre-existing`, `security`, `personal data`: `Reproduce: [steps]`, `Result: [what happens]. Expected: [what should]`, then one paragraph on why it happens (the cause, the claim of the PR or the commit it breaks, quoted), then `Class: [the kind of bug]` when the diff holds several instances.
+- `ask`: `Result: [what the user gets]`, or for an `unclear` line, what would settle it and who decides.
+- `design`: who decides or holds what today, who should, what disappears if it moves, in plain words.
+- `simplicity`, `readability`: what it costs.
+- `rule`: how the diff breaks it.
+
+## Links
+
+Every place a finding names is a link pinned to the head commit, never to a branch: a file's lines (`blob/<SHA>/<path>#L<a>-L<b>`), a commit (`commit/<SHA>`; in the header, `<PR>/commits/<SHA>`, which `publish.sh` reads), the PR's text, an outside page (a doc, a mockup). Build each blob link with `pin-link.sh <owner/repo> <SHA> <path> <pattern> [end pattern]`, run in a checkout that has the head commit: it fails when the pattern is not at that commit, so a line number is never counted by hand. The link text is the file name and its lines (`grouping.rb#L84-L88`). On a private repo the links stay: its readers can open them.
 
 ## Posted on the PR
 
-One GitHub review, event `COMMENT`, never an approval or a change request. An approval is its own act: posted only when Thomas's answer for that PR says « approve », typed in this session or sent from his Inbox, never a brief or a relay; on the head he saw, after the wait in `../work/SKILL.md` § Human gates; alone (`gh pr review --approve`): a finding he says to post with it goes in its own `COMMENT` review. The agent posts the review only once Thomas has read it and says go, by day and by night; a brief is never the go: a review on the PR speaks in his name. Asked for: every finding. Automatic, under an auto-review brief: the `critical` and `important` findings only, its first line `review triggered automatically`. Everything in the project language, labels included; no path outside the repo; no § Second opinions. A finding's proof goes in a closed `<details><summary>Details</summary>` block (one per line comment, one for the whole body), which GitHub shows folded, with a blank line after `</summary>` so its markdown renders: its § Details line translated, without a file outside the repo and, in a line comment, without the `Reproduce:` part the comment already shows, plus what the constat left out (timings, config, values, error text).
+One GitHub review, event `COMMENT`, never an approval or a change request: `gh api repos/<owner>/<repo>/pulls/<n>/reviews --input review.json`, the file holding `commit_id` (the head SHA), `event: "COMMENT"` and `body`, with no line comments. An approval is its own act: posted only when Thomas's answer for that PR says « approve », typed in this session or sent from his Inbox, never a brief or a relay; on the head he saw, after the wait in `../work/SKILL.md` § Human gates; alone (`gh pr review --approve`).
 
-- **Body**: `**[Verdict]** · commit [short SHA]`, the verdict starting with a capital letter (FR: « **À corriger d'abord** »), then the ask in three lines: `Ask: [the ticket, linked]`, `Ask delivered: yes | no | partly` (from `delivered | off-target | partial`; left out when no source was found), and, when the review could not check a behaviour, `Note: [what it could not check, as the review's limit, never as a gap of the PR]`. Then the summary findings, and any line finding whose line is not in the diff, as one table: `| # | | Constat |`, a row `| [n] | **[Severity]**&nbsp;·&nbsp;[type] | [constat] |` per finding (the label joined by `&nbsp;` so GitHub never breaks it; a line finding's `path:line —` comes before its constat). Under the table, one `Details` block holding, per finding, `[n].` its proof, then its `Direction:` and, when it has one, its `Reproduce:` line. Then the `Full review:` line when there is one. Nothing else.
-- **Line comments**: one per line finding, short lines: `**[Severity]** · [type] — [constat]`, then its `Direction: …` when it has one, then for a `bug` or `test` `Reproduce: …`, the action only, with no values and no error text. Then its `Details` block.
-- **Post**: `gh api repos/<owner>/<repo>/pulls/<n>/reviews --input review.json`, the file holding `commit_id` (the head SHA), `event: "COMMENT"`, `body`, and `comments: [{path, line, side: "RIGHT", body}]`. A line is in the diff when `gh pr diff` shows it as an added or context line of a hunk. A `422` rejects the whole review: move the comments it names (or all of them) into the body and post again, and an auto-review brief's Result says so.
-
-- **Full review page**: when a review is posted, with its go, run `publish.sh <local report> <PR URL> <repo checkout>` before the post. On a public repo it publishes the whole local report, § Second opinions included, with repo paths made relative, and prints its URL: the body's last line is then `Full review: [URL]` (FR: `Revue complète :`), for the people and agents who want the proof and the rejected opinions. Empty output with exit 0 means a private repo: no such line. A non-zero exit names what blocked it. A local path or a capture left: take it out of a copy of the report and run again on the copy. Any other block (a failed `gh` call): post the review without the line, and say why in the report back.
-
-No finding left after the filter: the automatic review posts nothing on the PR, since a post gives its readers something to act on.
+- **When**: under an auto-review brief on a public repo (`gh api repos/<owner>/<repo> -q .visibility` says `public`), the review is posted with no go, the body's first line `Automatic review, not yet read by Thomas.` (FR: « Revue automatique, pas encore lue par Thomas. »), and nothing is posted when no `critical` or `important` finding is left: a post gives its readers something to act on. Every other review (a private repo, or one asked for in a session) is posted only once Thomas has read it and says go, by day and by night; a brief is never the go.
+- **Body**: the report's TL;DR as written, cut mechanically so its words never drift from the report: `awk '/^## /{n++} n<2' <report>` (every line above § Details); then, on a public repo, `Full review: [URL]` as its last line; on a private repo, the rest of the report (§ Details and § Fixed and rejected, the `Sources:` line left out) in one `<details><summary>[Details, in the project language]</summary>` block, with a blank line after `</summary>` so its markdown renders. No path outside the repo; `Capture:` lines left out.
+- **Full review page**: on a public repo, run `publish.sh <local report> <PR URL> <repo checkout>` before the post: it publishes the whole report on review.comes.sh and prints its URL. Empty output with exit 0 means a private repo. A non-zero exit names what blocked it. A local path or a capture left: take it out of a copy of the report and run again on the copy. Any other block (a failed `gh` call): post the review with § Details folded in, as on a private repo, and say why in the report back.

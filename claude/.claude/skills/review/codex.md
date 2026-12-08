@@ -14,4 +14,4 @@ Start at `medium`, one rung up per signal, capped at `xhigh`; anything irreversi
 
 ## When it fails
 
-If `codex` is missing or fails (quota, login, "Review blocked … sandbox could not start"), say so on the report's Codex line and continue: the second opinion is additive, never blocking. Never pass `--dangerously-bypass-approvals-and-sandbox` to get past a sandbox error: review mode then runs commands unsandboxed (it will happily run the test suite).
+If `codex` is missing or fails (quota, login, "Review blocked … sandbox could not start"), say so on the report's `Not checked:` line and continue: the second opinion is additive, never blocking. Never pass `--dangerously-bypass-approvals-and-sandbox` to get past a sandbox error: review mode then runs commands unsandboxed (it will happily run the test suite).
