@@ -5,6 +5,7 @@
 - Severity, Type, Check
 - Constat
 - Verdict
+- Size, Risk, Proposed
 - Language
 - Template
 - Links
@@ -50,9 +51,19 @@ The **wait-what** pitch of the finding, written for the PR's author (who may be 
 
 From the findings, `pre-existing` left out; the first that matches: `needs rethink` (the ask is `off-target` and closing it needs a new approach, or a `critical` or `important` `design` finding questions the approach itself), `fix first` (a `critical` or `important` finding), `clean up first` (a `minor` one), `ship it`.
 
+## Size, Risk, Proposed
+
+The Inbox turns each finding into a point Thomas answers on its own, and shapes the request from these three words.
+
+- **Size**, from the diff without its tests: `small` (one area, under about 50 changed lines), `medium` (up to about 300 lines, or two or three areas), `large` (more).
+- **Risk**, from what the changed code touches, the highest that applies: `high` (data written or migrated, authentication or authorization, personal data, payments, production config), `medium` (a behaviour a user meets), `low` (text, tests, an internal change its tests cover).
+- **Proposed**, one per finding: `blocking` for a `critical` or `important` one; `reserve` for an `important` one that can ship and be fixed in a later PR, its constat saying why; `ok` for a `minor` or `pre-existing` one. Thomas changes it in his answer; the review posted on the PR keeps only the points he left at `reserve` or `blocking`.
+
+A `small` PR with `low` risk and no finding gets the short form: the title line, the header line, the `Checked:` line, nothing else.
+
 ## Language
 
-The whole report is in the project language, labels included, since one file is read everywhere. The English words below are the canonical ones: `file_review_request` takes the verdict in them, and an agent reading a round file maps the report's words back to them. FR: verdicts `needs rethink` → « À repenser », `fix first` → « À corriger d'abord », `clean up first` → « À nettoyer d'abord », `ship it` → « Prête » · severities « Critique », « Important », « Mineur » · types « demande », « bug », « test », « conception », « simplicité », « lisibilité », « règle », « sécurité », « données personnelles », « préexistant » · checks « Alignement », « Logique », « Revue de code », « Sécurité », « RGPD » · labels `Review` → « Revue », `Commit` → « Commit », `Ticket` → « Ticket », `delivered` → « livré », `partial` → « en partie », `off-target` → « à côté », `Round` → « Tour », `Checked` → « Vérifié », `Not checked` → « Pas vérifié », `Reproduce` → « Reproduire », `Result` → « Résultat », `Expected` → « Attendu », `Class` → « Classe », `Where` → « Où », `Direction` → « Piste », `Capture` → « Capture », `Details` → « Détails », `Fixed and rejected` → « Corrigé et écarté », `Fixed since round N` → « Corrigé depuis le tour N », `Rejected` → « Écarté », `Full review` → « Revue complète », `Check` → « Contrôle », `Findings` → « Points », `Constat` → « Constat », `Sources` → « Sources ». `Author:` stays in English: the Inbox reads it.
+The whole report is in the project language, labels included, since one file is read everywhere. The English words below are the canonical ones: `file_review_request` takes the verdict in them, and an agent reading a round file maps the report's words back to them. FR: verdicts `needs rethink` → « À repenser », `fix first` → « À corriger d'abord », `clean up first` → « À nettoyer d'abord », `ship it` → « Prête » · severities « Critique », « Important », « Mineur » · types « demande », « bug », « test », « conception », « simplicité », « lisibilité », « règle », « sécurité », « données personnelles », « préexistant » · checks « Alignement », « Logique », « Revue de code », « Sécurité », « RGPD » · labels `Review` → « Revue », `Commit` → « Commit », `Ticket` → « Ticket », `delivered` → « livré », `partial` → « en partie », `off-target` → « à côté », `Round` → « Tour », `Checked` → « Vérifié », `Not checked` → « Pas vérifié », `Reproduce` → « Reproduire », `Result` → « Résultat », `Expected` → « Attendu », `Class` → « Classe », `Where` → « Où », `Direction` → « Piste », `Capture` → « Capture », `Details` → « Détails », `Fixed and rejected` → « Corrigé et écarté », `Fixed since round N` → « Corrigé depuis le tour N », `Rejected` → « Écarté », `Full review` → « Revue complète », `Check` → « Contrôle », `Findings` → « Points », `Constat` → « Constat », `Sources` → « Sources », `Size` → « Taille » (`small` « petite », `medium` « moyenne », `large` « grande »), `Risk` → « Risque » (`low` « faible », `medium` « moyen », `high` « élevé »), `Proposed` → « Proposé » (`ok` « OK », `reserve` « Réserve », `blocking` « Bloquant »). `Author:` stays in English: the Inbox reads it.
 
 ## Template
 
@@ -60,7 +71,7 @@ A section with nothing in it is left out. The data flow diagram of step 8 is a w
 
 ```
 ## Review: [PR title or branch] — [Verdict]
-Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket: [[ID]]([its URL]), [the part of it this PR delivers] — [delivered | partial | off-target] · Round [n]
+Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket: [[ID]]([its URL]), [the part of it this PR delivers] — [delivered | partial | off-target] · Round [n] · Size: [small | medium | large] · Risk: [low | medium | high]
 
 | | Check | Findings |
 |---|---|---|
@@ -68,9 +79,9 @@ Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket
 
 Checked: [about 15 words: the specs and their result, the screens driven, the earlier round's fixes that hold]. Not checked: [about 15 words: what the review could not check].
 
-| # | | Constat |
-|---|---|---|
-| [n] | **[Severity]** · [type] | [constat] |
+| # | | Constat | Proposed |
+|---|---|---|---|
+| [n] | **[Severity]** · [type] | [constat] | [ok | reserve | blocking] |
 
 ## Details
 
@@ -92,6 +103,14 @@ Capture: [path]
 **Rejected**: [each finding a second opinion or a specialist raised and the review rejected, then why, in one line].
 
 Sources: [Codex, layered-rails, each specialist: <raised>/<kept>]
+```
+
+The short form (§ Size, Risk, Proposed):
+
+```
+## Review: [PR title or branch] — ship it
+Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket: [[ID]]([its URL]), [the part of it this PR delivers] — [delivered | partial | off-target] · Round [n] · Size: small · Risk: low
+Checked: [about 15 words]. Not checked: [about 15 words].
 ```
 
 The `Sources:` line is for the harness, which counts who found what; it is the report's last line.
