@@ -21,7 +21,7 @@ La première ligne, courte, tient seule dans l'aperçu (environ 140 caractères 
 
 ## La fin
 
-Une chute ou une question, jamais un résumé ni une morale.
+La dernière ligne dit le propos du post : lue avec l'accroche, elle dit à elle seule où va le post (leçon 2 de Thibault Louis, « 1 idée = 1 post », Thomas 2026-11-30). Elle prend la forme d'une chute ou d'une question, jamais d'une morale.
 
 - **La question sincère**, étroite, à laquelle on répond par son expérience : « Et moi ? Honnêtement, je n'ai pas la réponse. […] Vous le gérez comment, vous ? » Quand sa pratique manque, on lui propose ce format plutôt qu'une réponse inventée. « Qu'en pensez-vous ? » n'appelle que des réponses d'un mot.
 - **Le renvoi ironique** à un post passé : « Bon sinon on supprime les commentaires, ca marche aussi. »

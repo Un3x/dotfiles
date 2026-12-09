@@ -27,7 +27,7 @@ Lu à l'étape 5 de `post`, voix de Thomas, après `paires.md`. Les exemples pri
 ## Forme
 
 - Une idée par ligne, une ligne vide entre chaque.
-- Pas de post court sans fond. Une histoire ou une méthode peut aller jusqu'à 2 000 caractères.
+- Pas de post court sans fond : 800 à 1 500 caractères (leçon 2 de Thibault Louis, Thomas 2026-11-30), sauf quand le template Thibault donne sa propre longueur : elle gagne (Thomas 2026-12-01 : « yes we follow the templates for now »).
 
 ## Tics d'IA à ne pas écrire
 
