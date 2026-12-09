@@ -31,7 +31,7 @@ One of: `ask` (a line of the ask missing, deviating or unclear, or an extra that
 
 ## Check
 
-The TL;DR opens on five checks, each one row: its mark first, its name, the numbers of its findings.
+The TL;DR opens on five checks (the short form excepted), each one row: its mark first, its name, the numbers of its findings.
 
 | Check | Its findings |
 |---|---|
@@ -49,7 +49,7 @@ The **wait-what** pitch of the finding, written for the PR's author (who may be 
 
 ## Verdict
 
-From the findings, `pre-existing` left out; the first that matches: `needs rethink` (the ask is `off-target` and closing it needs a new approach, or a `critical` or `important` `design` finding questions the approach itself), `fix first` (a `critical` or `important` finding), `clean up first` (a `minor` one), `ship it`.
+From the findings, `pre-existing` left out; the first that matches: `needs rethink` (the ask is `off-target` and closing it needs a new approach, or a `critical` or `important` `design` finding questions the approach itself), `fix first` (a `blocking` row, § Size, Risk, Proposed), `clean up first` (a `minor` one), `ship it`.
 
 ## Size, Risk, Proposed
 
@@ -57,9 +57,9 @@ The Inbox turns each finding into a point Thomas answers on its own, and shapes 
 
 - **Size**, from the diff without its tests: `small` (one area, under about 50 changed lines), `medium` (up to about 300 lines, or two or three areas), `large` (more).
 - **Risk**, from what the changed code touches, the highest that applies: `high` (data written or migrated, authentication or authorization, personal data, payments, production config), `medium` (a behaviour a user meets), `low` (text, tests, an internal change its tests cover).
-- **Proposed**, one per finding: `blocking` for a `critical` or `important` one; `reserve` for an `important` one that can ship and be fixed in a later PR, its constat saying why; `ok` for a `minor` or `pre-existing` one. Thomas changes it in his answer; the review posted on the PR keeps only the points he left at `reserve` or `blocking`.
+- **Proposed**, one per finding: `blocking` for a `critical` one, and for an `important` one by default; `reserve` only for an `important` one that can ship and be fixed in a later PR, its constat saying why; `ok` for a `minor` or `pre-existing` one. The verdict follows it (§ Verdict). Thomas changes it in his answer. When he answers point by point, the review posted on the PR keeps only his `reserve` and `blocking` rows; the app does that filtering from the TL;DR, so the TL;DR is still written in full, every row included.
 
-A `small` PR with `low` risk and no finding gets the short form: the title line, the header line, the `Checked:` line, nothing else.
+A `small` PR with `low` risk and no finding gets the short form: the title line, the header line, the `Checked:` line, then the `Sources:` line; no Check table, no § Details.
 
 ## Language
 
@@ -111,6 +111,7 @@ The short form (§ Size, Risk, Proposed):
 ## Review: [PR title or branch] — ship it
 Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket: [[ID]]([its URL]), [the part of it this PR delivers] — [delivered | partial | off-target] · Round [n] · Size: small · Risk: low
 Checked: [about 15 words]. Not checked: [about 15 words].
+Sources: [Codex, layered-rails, each specialist: <raised>/<kept>]
 ```
 
 The `Sources:` line is for the harness, which counts who found what; it is the report's last line.
