@@ -17,5 +17,5 @@ Plans one issue of the project's tracker ([`../tracker.md`](../tracker.md)), fir
 ## Output
 
 Questions or flag: show them, so the user can answer inline.
-Ready: the branch name and a copy-pasteable `/ship-issue <issue>` line. In the same turn, file it in the app. With an app to-do: `attach` the plan (kind « Plan », key `plan`), then `ask` on it (`todo_id`); without one: `ask` on the project's category (`category_id`), the plan as the need's `body`. The need is a read need « Plan prêt »; at level 3, a decision « Approuver le plan ? » instead.
+Ready: the branch name and a copy-pasteable `/ship-issue <issue>` line. In the same turn, file it in the app. With an app to-do: `attach` the plan (kind « Plan », key `plan`), then `ask` on the to-do (`todo_id`); without one: `ask` on the project's category (`category_id`), the plan as the need's `body`. The need, key `plan`, is a read need « Plan prêt »; at level 3, a decision « Approuver le plan ? » instead.
 Back to `/challenge` (several stories, or a screen with no mockup): why, and the `/challenge <issue>` line; no `plan.md`.
