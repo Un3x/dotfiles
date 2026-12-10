@@ -85,7 +85,11 @@ Checked: [about 15 words: the specs and their result, the screens driven, the ea
 
 ## Details
 
-**Checked**: [everything the review ran or read, in full: specs and CI, each screen driven, audits, the second opinions and their status]. **Not checked**: [each thing it could not check, and why; a second opinion `not run — <reason>`].
+**Checked**
+- [one thing the review ran or read, then its result: specs and CI, each screen driven, audits, each second opinion and its status]
+
+**Not checked**
+- [one thing it could not check: why; a second opinion `not run — <reason>`]
 
 ### [n]. [the constat, cut to a title]
 **[Severity]** · [type] · [for `ask` and `rule`: the line or rule, quoted, and where it comes from]
