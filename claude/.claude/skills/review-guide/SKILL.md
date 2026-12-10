@@ -12,15 +12,17 @@ Run from the repo. A PR number resolves to its branch and commits with `gh pr vi
 
 The guide is a Claude artifact, never a local `.md`: an HTML page in the session's scratchpad directory (`review-guide-<branch>.html`), published with the Artifact tool, whose rules apply (it loads its design skill first); first publish with icon `guide` and the title `Guide de lecture <PR>`. In the project language; its headings, titles and verdict words stay as written. These sections in this order, one anchored section each:
 
-1. **Vue d'ensemble** — what changed in one sentence, then the deliverables per surface (routes, docs, SDKs, UI…).
-2. **Exemple de bout en bout** — one concrete case followed through every stage the change touches, from declaration to what the caller or the user sees.
-3. **Architecture** — the layers the change adds or moves, one paragraph each, and the notable refactorings.
-4. **Gardes-fous** — the tests that keep the pieces from diverging, what they cover, what they do not.
-5. **Commits & tests** — the commits in reading order, each with « ce qu'il faut lire » (the files and the idea, not the diff), and the commands to run locally. Split the essential hand-written lines from the skimmable generated ones, with the counts.
+1. **Vue d'ensemble** — opens on « À relire en priorité »: each point a label (`IMPORTANT` for a defect, `À VALIDER` for a call), one sentence on its effect, its pinned file. Then « Décisions demandées en revue »: each call that belongs to the reviewer, with its numbers and the answer recommended. Then what changed in one sentence, the deliverables per surface (routes, docs, SDKs, UI…), and « Points relevés en préparant ce guide »: what writing the guide found, each marked fixed (with its commit) or open.
+2. **Preuves** — from the PR's proof: what was run and its result, the screencast of the drive (`/verify`), « Non vérifié » (what no run covered), and what to watch at deploy.
+3. **À choisir**, when the PR changes a screen — the screen as rendered on the head commit with realistic data, then 2 or 3 variants drawn with the app's compiled CSS and that same data, each with an id (A, B, C) the reviewer answers with.
+4. **Exemple de bout en bout** — one concrete case followed through every stage the change touches, from declaration to what the caller or the user sees.
+5. **Architecture** — the layers the change adds or moves, one paragraph each, and the notable refactorings.
+6. **Gardes-fous** — the tests that keep the pieces from diverging, what they cover, what they do not.
+7. **Commits & tests** — the commits in reading order, each with « ce qu'il faut lire » (the files and the idea, not the diff), and the commands to run locally. Split the essential hand-written lines from the skimmable generated ones, with the counts.
 
 Rules:
 
-- **Executive first.** The overview answers « what is this PR and what must I read »; the rest is one click away.
+- **Executive first.** The overview answers « what must I check, what must I decide, what is this PR »; the rest is one click away.
 - **Say what can be skipped, with numbers.** Generated and mechanical files are most of a large diff: count them from `git diff --numstat` and name the check that guarantees them, so the reader trusts skipping them.
 - **Each step of the example** says in its title what the reader is looking at, and in its first sentence how it differs from the previous one.
 - **Only real artefacts.** Code excerpts, payloads, failure messages and screenshots come from the head commit or from running it, truncated visibly with `…`. Never an invented payload: a plausible fake misleads the reviewer the guide is for.
