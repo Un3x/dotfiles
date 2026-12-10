@@ -63,7 +63,9 @@ A `small` PR with `low` risk and no finding gets the short form: the title line,
 
 ## Language
 
-The whole report is in the project language, labels included, since one file is read everywhere. The English words below are the canonical ones: `file_review_request` takes the verdict in them, and an agent reading a round file maps the report's words back to them. FR: verdicts `needs rethink` → « À repenser », `fix first` → « À corriger d'abord », `clean up first` → « À nettoyer d'abord », `ship it` → « Prête » · severities « Critique », « Important », « Mineur » · types « demande », « bug », « test », « conception », « simplicité », « lisibilité », « règle », « sécurité », « données personnelles », « préexistant » · checks « Alignement », « Logique », « Revue de code », « Sécurité », « RGPD » · labels `Review` → « Revue », `Commit` → « Commit », `Ticket` → « Ticket », `delivered` → « livré », `partial` → « en partie », `off-target` → « à côté », `Round` → « Tour », `Checked` → « Vérifié », `Not checked` → « Pas vérifié », `Reproduce` → « Reproduire », `Result` → « Résultat », `Expected` → « Attendu », `Class` → « Classe », `Where` → « Où », `Direction` → « Piste », `Capture` → « Capture », `Details` → « Détails », `Fixed and rejected` → « Corrigé et écarté », `Fixed since round N` → « Corrigé depuis le tour N », `Rejected` → « Écarté », `Full review` → « Revue complète », `Check` → « Contrôle », `Findings` → « Points », `Constat` → « Constat », `Sources` → « Sources », `Size` → « Taille » (`small` « petite », `medium` « moyenne », `large` « grande »), `Risk` → « Risque » (`low` « faible », `medium` « moyen », `high` « élevé »), `Proposed` → « Proposé » (`ok` « OK », `reserve` « Réserve », `blocking` « Bloquant »). `Author:` stays in English: the Inbox reads it.
+The whole report is in the project language, labels included, since one file is read everywhere. The English words below are the canonical ones: `file_review_request` takes the verdict in them, and an agent reading a round file maps the report's words back to them. FR: verdicts `needs rethink` → « À repenser », `fix first` → « À corriger d'abord », `clean up first` → « À nettoyer d'abord », `ship it` → « Prête » · severities « Critique », « Important », « Mineur » · types « demande », « bug », « test », « conception », « simplicité », « lisibilité », « règle », « sécurité », « données personnelles », « préexistant » · checks « Alignement », « Logique », « Revue de code », « Sécurité », « RGPD » · labels `Review` → « Revue », `Commit` → « Commit », `Ticket` → « Ticket », `delivered` → « livré », `partial` → « en partie », `off-target` → « à côté », `Round` → « Tour », `Checked` → « Vérifié », `Not checked` → « Pas vérifié », `Reproduce` → « Reproduire », `Result` → « Résultat », `Expected` → « Attendu », `Class` → « Classe », `Where` → « Où », `Direction` → « Piste », `Why` → « Pourquoi », `Notes (off the verdict)` → « Notes (hors verdict) », `Posted on the PR` → « Publiée sur la PR », `Capture` → « Capture », `Details` → « Détails », `Fixed and rejected` → « Corrigé et écarté », `Fixed since round N` → « Corrigé depuis le tour N », `Rejected` → « Écarté », `Full review` → « Revue complète », `Check` → « Contrôle », `Findings` → « Points », `Constat` → « Constat », `Sources` → « Sources », `Size` → « Taille » (`small` « petite », `medium` « moyenne », `large` « grande »), `Risk` → « Risque » (`low` « faible », `medium` « moyen », `high` « élevé »), `Proposed` → « Proposé » (`ok` « OK », `reserve` « Réserve », `blocking` « Bloquant »). `Author:` stays in English: the Inbox reads it.
+
+What goes around the report (a brief's `## Result`, its notes off the verdict, the line that says where the review was posted) takes the same language, and names each link: `Posted on the PR: [review](<review URL>) · [full review](<page URL>)`.
 
 ## Template
 
@@ -76,12 +78,6 @@ Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket
 | | Check | Findings |
 |---|---|---|
 | [mark] | [check] | [n, n] |
-
-**Checked**
-- [a few words each: the specs and their result, a screen driven, an earlier round's fix that holds]
-
-**Not checked**
-- [a few words each: what the review could not check]
 
 | # | | Constat | Proposed |
 |---|---|---|---|
@@ -100,11 +96,11 @@ Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket
 
 [the body of its type, below]
 
-Where:
+**Where**
 - [what this place does in the story]: [link]
 
-Direction: [a way to go, in a few plain words, never code; two ways joined by « or »]
-Capture: [path]
+**Direction**: [a way to go, in a few plain words, never code; two ways joined by « or »]
+**Capture**: [path]
 
 ## Fixed and rejected
 **Fixed since round [n-1]**: [each earlier finding now fixed, in a few words].
@@ -130,7 +126,21 @@ The `Sources:` line is for the harness, which counts who found what; it is the r
 
 `minor` rows and titles take no bold. With no ask found, the `Ticket:` part says « no source found ». The body, by type:
 
-- `bug`, `test`, `pre-existing`, `security`, `personal data`: `Reproduce: [steps]`, `Result: [what happens]. Expected: [what should]`, then one paragraph on why it happens (the cause, the claim of the PR or the commit it breaks, quoted), then `Class: [the kind of bug]` when the diff holds several instances.
+- `bug`, `test`, `pre-existing`, `security`, `personal data`: one block per axis, its label in bold on its own line, one short sentence per line, so no block reads as a wall:
+
+  ```
+  **Reproduce**
+  1. [one step]
+
+  **Result**: [what happens]
+  **Expected**: [what should]
+
+  **Why**
+  > [the claim of the PR or the commit it breaks, quoted, when there is one]
+  - [one cause per line]
+
+  **Class**: [the kind of bug, when the diff holds several instances]
+  ```
 - `ask`: `Result: [what the user gets]`, or for an `unclear` line, what would settle it and who decides.
 - `design`: who decides or holds what today, who should, what disappears if it moves, in plain words.
 - `simplicity`, `readability`: what it costs.
@@ -146,5 +156,5 @@ One GitHub review, event `COMMENT`, never an approval or a change request: `gh a
 
 - **When**: under an auto-review brief on a public repo (`gh api repos/<owner>/<repo> -q .visibility` says `public`), the review is posted with no go, the body's first line `Automatic review, not yet read by Thomas.` (FR: « Revue automatique, pas encore lue par Thomas. »), and nothing is posted when no `critical` or `important` finding is left: a post gives its readers something to act on. Every other review (a private repo, or one asked for in a session) is posted only once Thomas has read it and says go, by day and by night; a brief is never the go.
 - **Body**: the report's TL;DR as written, cut mechanically so its words never drift from the report: `awk '/^## /{n++} n<2 && !/^Sources:/' <report>` (every line above § Details; the short form's `Sources:` line left out), every row included; then, on a public repo, `Full review: [URL]` as its last line; on a private repo, the rest of the report (§ Details and § Fixed and rejected, the `Sources:` line left out) in one `<details><summary>[Details, in the project language]</summary>` block, with a blank line after `</summary>` so its markdown renders. No path outside the repo; `Capture:` lines left out.
-- **Point by point**: when Thomas answered point by point, the app sends the lead « Poster la revue : points 1 (réserve), 3 (bloquant) · verdict : … · dernière ligne : … ». The body is then the title line with that verdict, in the report's language (§ Language), in place of the report's, the header line, the Checked and Not checked lists, and only the rows it names, numbered as in the report, with no Check table; then the closing line it gives (« Revue relue par Thomas : N points gardés sur M »); then `Full review: [URL]` or the details block, as for the body above. The app derives that verdict from his kept points: any `blocking` → `fix first`, else any kept `minor` → `clean up first`, else `ship it`.
+- **Point by point**: when Thomas answered point by point, the app sends the lead « Poster la revue : points 1 (réserve), 3 (bloquant) · verdict : … · dernière ligne : … ». The body is then the title line with that verdict, in the report's language (§ Language), in place of the report's, the header line, and only the rows it names, numbered as in the report, with no Check table; then the closing line it gives (« Revue relue par Thomas : N points gardés sur M »); then `Full review: [URL]` or the details block, as for the body above. The app derives that verdict from his kept points: any `blocking` → `fix first`, else any kept `minor` → `clean up first`, else `ship it`.
 - **Full review page**: on a public repo, run `publish.sh <local report> <PR URL> <repo checkout>` before the post: it publishes the whole report on review.comes.sh and prints its URL. Empty output with exit 0 means a private repo. A non-zero exit names what blocked it. A local path or a capture left: take it out of a copy of the report and run again on the copy. Any other block (a failed `gh` call): post the review with § Details folded in, as on a private repo, and say why in the report back.
