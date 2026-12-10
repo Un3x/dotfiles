@@ -59,7 +59,7 @@ The Inbox turns each finding into a point Thomas answers on its own, and shapes 
 - **Risk**, from what the changed code touches, the highest that applies: `high` (data written or migrated, authentication or authorization, personal data, payments, production config), `medium` (a behaviour a user meets), `low` (text, tests, an internal change its tests cover).
 - **Proposed**, one per finding: `blocking` for a `critical` one, and for an `important` one by default; `reserve` only for an `important` one that can ship and be fixed in a later PR, its constat saying why; `ok` for a `minor` or `pre-existing` one. The verdict follows it (§ Verdict). Thomas changes it in his answer. The TL;DR is still written in full, every row included: when he answers point by point, the app sends the lead the points he kept, and the lead posts only those (§ Posted on the PR).
 
-A `small` PR with `low` risk and no finding gets the short form: the title line, the header line, the `Checked:` line, then the `Sources:` line; no Check table, no § Details.
+A `small` PR with `low` risk and no finding gets the short form: the title line, the header line, the Checked and Not checked lists, then the `Sources:` line; no Check table, no § Details.
 
 ## Language
 
@@ -77,7 +77,11 @@ Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket
 |---|---|---|
 | [mark] | [check] | [n, n] |
 
-Checked: [about 15 words: the specs and their result, the screens driven, the earlier round's fixes that hold]. Not checked: [about 15 words: what the review could not check].
+**Checked**
+- [a few words each: the specs and their result, a screen driven, an earlier round's fix that holds]
+
+**Not checked**
+- [a few words each: what the review could not check]
 
 | # | | Constat | Proposed |
 |---|---|---|---|
@@ -114,7 +118,11 @@ The short form (§ Size, Risk, Proposed):
 ```
 ## Review: [PR title or branch] — ship it
 Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket: [[ID]]([its URL]), [the part of it this PR delivers] — [delivered | partial | off-target] · Round [n] · Size: small · Risk: low
-Checked: [about 15 words]. Not checked: [about 15 words].
+**Checked**
+- [a few words]
+
+**Not checked**
+- [a few words]
 Sources: [Codex, layered-rails, each specialist: <raised>/<kept>]
 ```
 
@@ -138,5 +146,5 @@ One GitHub review, event `COMMENT`, never an approval or a change request: `gh a
 
 - **When**: under an auto-review brief on a public repo (`gh api repos/<owner>/<repo> -q .visibility` says `public`), the review is posted with no go, the body's first line `Automatic review, not yet read by Thomas.` (FR: « Revue automatique, pas encore lue par Thomas. »), and nothing is posted when no `critical` or `important` finding is left: a post gives its readers something to act on. Every other review (a private repo, or one asked for in a session) is posted only once Thomas has read it and says go, by day and by night; a brief is never the go.
 - **Body**: the report's TL;DR as written, cut mechanically so its words never drift from the report: `awk '/^## /{n++} n<2 && !/^Sources:/' <report>` (every line above § Details; the short form's `Sources:` line left out), every row included; then, on a public repo, `Full review: [URL]` as its last line; on a private repo, the rest of the report (§ Details and § Fixed and rejected, the `Sources:` line left out) in one `<details><summary>[Details, in the project language]</summary>` block, with a blank line after `</summary>` so its markdown renders. No path outside the repo; `Capture:` lines left out.
-- **Point by point**: when Thomas answered point by point, the app sends the lead « Poster la revue : points 1 (réserve), 3 (bloquant) · verdict : … · dernière ligne : … ». The body is then the title line with that verdict, in the report's language (§ Language), in place of the report's, the header line, the `Checked:` line, and only the rows it names, numbered as in the report, with no Check table; then the closing line it gives (« Revue relue par Thomas : N points gardés sur M »); then `Full review: [URL]` or the details block, as for the body above. The app derives that verdict from his kept points: any `blocking` → `fix first`, else any kept `minor` → `clean up first`, else `ship it`.
+- **Point by point**: when Thomas answered point by point, the app sends the lead « Poster la revue : points 1 (réserve), 3 (bloquant) · verdict : … · dernière ligne : … ». The body is then the title line with that verdict, in the report's language (§ Language), in place of the report's, the header line, the Checked and Not checked lists, and only the rows it names, numbered as in the report, with no Check table; then the closing line it gives (« Revue relue par Thomas : N points gardés sur M »); then `Full review: [URL]` or the details block, as for the body above. The app derives that verdict from his kept points: any `blocking` → `fix first`, else any kept `minor` → `clean up first`, else `ship it`.
 - **Full review page**: on a public repo, run `publish.sh <local report> <PR URL> <repo checkout>` before the post: it publishes the whole report on review.comes.sh and prints its URL. Empty output with exit 0 means a private repo. A non-zero exit names what blocked it. A local path or a capture left: take it out of a copy of the report and run again on the copy. Any other block (a failed `gh` call): post the review with § Details folded in, as on a private repo, and say why in the report back.
