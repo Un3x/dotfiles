@@ -36,7 +36,7 @@ Every message that ends a turn, from any session that talks to Thomas. A subagen
 - **A background result** (a subagent) is a topic of the next message, written for a reader who did not see that work. A brief's result stays with its lead: the lead reports in its own tab.
 - **A skill's own template** (grilling's questions, ship-issue's report) sits inside its topic unchanged; the GPG line stays the very last line.
 - **Style**: **wait-what** (`~/.claude/skills/wait-what/SKILL.md`): a little context, ASD-STE100 Simplified Technical English, the words of the project's glossary. Thomas reads it once, with no question back.
-- **Language**: English, unless the project's own rule says otherwise. Reviews and PR or ticket comments are written in the **project language** from the start: the `Language:` line of `CLAUDE.local.md` in the repo or of the project's vault `CLAUDE.md`, English when there is none. Commits and issues follow the repo's own language (`commit`, `issue`). A relayed text is quoted in its own language.
+- **Language**: English, unless the project's own rule says otherwise. Reviews, PR titles and bodies, and PR or ticket comments are written in the **project language** from the start: the `Language:` line of `CLAUDE.local.md` in the repo or of the project's vault `CLAUDE.md`, English when there is none. Commits and issues follow the repo's own language (`commit`, `issue`). A relayed text is quoted in its own language.
 
 ## Prose Diet
 

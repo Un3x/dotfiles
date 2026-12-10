@@ -6,14 +6,14 @@ Every reader reads the top, the PO included; the reviewer reads the detail, and 
 - **Stacked PRs** (a series where each builds on the one before) go through `gh stack` (`init`, `add`, `submit`, `rebase`), never PRs based on each other by hand. A stack merges from the bottom (merge-async); then the next PR is rebased onto main and its specs run again.
 - **Language**: title and body in the project language (the `Language:` line of the repo's `CLAUDE.local.md` or of the project's vault `CLAUDE.md`, English when there is none), labels and section names included.
 - **Title**: the story of the branch, shaped like a commit subject and held to its length (`SKILL.md` step 1). A one-commit PR takes its commit subject, the same words in the project language when the repo's commits use another one.
-- **Body**: two layers. The top is read by every reader, the PO included; the detail by the reviewer only. No test plan: CI and the diff are the test, the risky cases excepted. No restating of the issue. Words the reviewer met: the issue's and the diff's, never the session's (« the plan », « the drive », « the round »).
+- **Body**: two layers. The top is read by every reader, the PO included; the detail by the reviewer and the later developer. No test plan: CI and the diff are the test, the risky cases excepted. No restating of the issue. Words the reviewer met: the issue's and the diff's, never the session's (« the plan », « the drive », « the round »).
 
   ```
   <TL;DR, one to three lines: what the user or the team gets, and the one constraint or trade-off they must know>
 
   <when the PR asks for a decision: **To decide before the merge:** the question, then the recommended answer>
 
-  Closes [<ISSUE-ID>](<issue URL>)
+  Closes <ISSUE-ID> → <issue URL>
 
   ## To validate
   ## Proof
@@ -21,7 +21,7 @@ Every reader reads the top, the PO included; the reviewer reads the detail, and 
   ## Tests
   ## Reading
   ```
-  A section with nothing in it is left out. A PR with no section left but the proof writes the proof as one line under `Closes`, with no heading. Each list is a bullet list, one item per line, never items joined by « ; »; a list of cases that compare (input → result) is a table.
+  These five sections and no other; a section with nothing in it is left out. A PR whose only section would be Proof writes its proof as one line under `Closes`, with no heading. Each list is a bullet list, one item per line, never items joined by « ; »; a list of cases that compare (input → result) is a table.
   - **To validate**: the decision of the TL;DR, as bullets: the recommended answer, why, its cost, the other way and its cost.
   - **Proof**, when the change is user-facing: what the verify drive showed, the action, the result seen, the browsers it ran in and, when short, the read-back quoted, so the reviewer starts from a proof instead of redoing it. Never a local path (`tmp/verify/…`): the reviewer cannot open it, and it is gone once the worktree is removed. Visible proof, the kind the `verify` skill names for a PR, attached with the `gh-image` skill (Skill tool). Numbered steps to test by hand only when the diff does not make them obvious.
   - **Changed on the way**: each change the issue does not name (a consolidation, a test, a doc, a change of behaviour), one bullet each with its why, so the reviewer sees what the diff alone hides.
