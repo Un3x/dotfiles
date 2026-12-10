@@ -100,6 +100,7 @@ Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket
 - [what this place does in the story]: [link]
 
 **Direction**: [a way to go, in a few plain words, never code; two ways joined by « or »]
+
 **Capture**: [path]
 
 ## Fixed and rejected
@@ -114,11 +115,13 @@ The short form (§ Size, Risk, Proposed):
 ```
 ## Review: [PR title or branch] — ship it
 Author: [PR author login] · Commit: [[short SHA]]([PR]/commits/[SHA]) · Ticket: [[ID]]([its URL]), [the part of it this PR delivers] — [delivered | partial | off-target] · Round [n] · Size: small · Risk: low
+
 **Checked**
 - [a few words]
 
 **Not checked**
 - [a few words]
+
 Sources: [Codex, layered-rails, each specialist: <raised>/<kept>]
 ```
 
@@ -133,6 +136,7 @@ The `Sources:` line is for the harness, which counts who found what; it is the r
   1. [one step]
 
   **Result**: [what happens]
+
   **Expected**: [what should]
 
   **Why**
@@ -141,7 +145,7 @@ The `Sources:` line is for the harness, which counts who found what; it is the r
 
   **Class**: [the kind of bug, when the diff holds several instances]
   ```
-- `ask`: `Result: [what the user gets]`, or for an `unclear` line, what would settle it and who decides.
+- `ask`: `**Result**: [what the user gets]`, or for an `unclear` line, what would settle it and who decides.
 - `design`: who decides or holds what today, who should, what disappears if it moves, in plain words.
 - `simplicity`, `readability`: what it costs.
 - `rule`: how the diff breaks it.
