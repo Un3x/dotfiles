@@ -22,7 +22,7 @@ The "about" rows are goals; the two corrections are a restriction, and a duplica
 | rules / boundaries | about 5 | that they stay read |
 | toc on a sibling | from 100 lines | that a partial read sees everything it holds |
 | duplicated paragraphs | 0 | a single source of truth |
-| user corrections on the same rule | 2 → mechanize; a rule an automated check (a spec, a lint) can enforce becomes that check from its first occurrence, and the prose only points to it; any other new rule waits for its second occurrence, or one that cost a PR or a redo | that prose broken twice becomes a control, and that a rule a check can hold costs no second miss ([Fowler](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html)) |
+| user corrections on the same rule | 2 repeats after the rule → a check when one can catch the miss, else move or rewrite; a rule an automated check (a spec, a lint) can enforce becomes that check from its first occurrence, and the prose only points to it; any other new rule waits for its second occurrence, or one that cost a PR or a redo | that prose broken twice becomes a control when a check can catch the miss, else moves or gets rewritten, and that a rule a check can hold costs no second miss ([Fowler](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html)) |
 
 ## `CLAUDE.md`
 
