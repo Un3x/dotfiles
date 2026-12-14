@@ -25,7 +25,7 @@ Ledger: `~/Documents/mylife_in_a_vault/systems/lessons.md`, one row per lesson.
    - **Lesson**: it would have caught a mistake in another PR. Test: rewrite it without this PR's names; if it still says something, it is a lesson.
    - **Preference**: stated once. The user says at step 5 whether it is a rule; kept as a rule, it is written then, in step 4's format and home, with no wait for a repeat.
 3. **Check the ledger and the homes** for a rule that already covers the lesson (`grep` the ledger, the repo's `CLAUDE.md` files and `.claude/skills`, `~/.claude/skills`). Covered: it is a **repeat**. Add the PR to that row's Repeats. A row with a rule: say why the rule was not applied (not read at the decision, too vague, or contradicted by code the agent copied); the fix moves or sharpens that rule, never adds a second one. A row with no rule yet (Home `—`): its rule is drafted now, in step 4's format and home, and replaces the `—`. **Contradicted** (the lesson goes against an existing rule): both quoted in the step 5 table; the user reconciles them into one wording.
-4. **Draft the rule** for a new lesson as `writing-for-agents/house-rules.md`'s « 2 → mechanize » row says:
+4. **Draft the rule** for a new lesson as `writing-for-agents/house-rules.md`'s « user corrections on the same rule » row says:
    - an automated check (a spec, a lint) can catch the mistake: the check, from this first occurrence, and a written rule that only points to it;
    - the miss cost a whole PR, or work done again from the start (a fix commit in the same PR does not count): the rule, now;
    - else: a ledger row only, Home `—`, worded so that a `grep` finds it when the miss comes back (step 3).
