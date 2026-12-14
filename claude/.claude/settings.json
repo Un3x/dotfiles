@@ -138,6 +138,16 @@
             "command": "/home/unex/.claude/hooks/issue-reminder.sh"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/unex/.claude/hooks/merge-gate.sh",
+            "timeout": 40
+          }
+        ]
       }
     ],
     "SessionEnd": [
