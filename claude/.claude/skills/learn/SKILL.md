@@ -23,32 +23,38 @@ Ledger: `~/Documents/mylife_in_a_vault/systems/lessons.md`, one row per lesson.
 2. **Sort each comment**:
    - **Fix**: true of this diff only; the commit that answered it says everything. Counted, nothing written.
    - **Lesson**: it would have caught a mistake in another PR. Test: rewrite it without this PR's names; if it still says something, it is a lesson.
-   - **Preference**: stated once. The user says whether it is a rule.
-3. **Check the ledger and the homes** for a rule that already covers the lesson (`grep` the ledger, the repo's `CLAUDE.md` files and `.claude/skills`, `~/.claude/skills`). Covered: it is a **repeat**. Add the PR to that row's Repeats and say why the rule was not applied: not read at the decision, too vague, or contradicted by code the agent copied. The fix moves or sharpens that rule, never adds a second one. **Contradicted** (the lesson goes against an existing rule): both quoted in the step 5 table; the user reconciles them into one wording.
-4. **Draft the rule** for a new lesson: one or two sentences, the why with it, a short example from the PR stripped of its names. Its home is where the agent reads it when it makes that decision:
+   - **Preference**: stated once. The user says at step 5 whether it is a rule; kept as a rule, it is written then, in step 4's format and home, with no wait for a repeat.
+3. **Check the ledger and the homes** for a rule that already covers the lesson (`grep` the ledger, the repo's `CLAUDE.md` files and `.claude/skills`, `~/.claude/skills`). Covered: it is a **repeat**. Add the PR to that row's Repeats. A row with a rule: say why the rule was not applied (not read at the decision, too vague, or contradicted by code the agent copied); the fix moves or sharpens that rule, never adds a second one. A row with no rule yet (Home `—`): its rule is drafted now, in step 4's format and home, and replaces the `—`. **Contradicted** (the lesson goes against an existing rule): both quoted in the step 5 table; the user reconciles them into one wording.
+4. **Draft the rule** for a new lesson as `writing-for-agents/house-rules.md`'s « 2 → mechanize » row says:
+   - an automated check (a spec, a lint) can catch the mistake: the check, from this first occurrence, and a written rule that only points to it;
+   - the miss cost a whole PR, or work done again from the start (a fix commit in the same PR does not count): the rule, now;
+   - else: a ledger row only, Home `—`, worded so that a `grep` finds it when the miss comes back (step 3).
+
+   A rule: one or two sentences, the why with it, a short example from the PR stripped of its names. Its home is where the agent reads it when it makes that decision:
 
    | The lesson is about | Home |
    | --- | --- |
+   | a mistake an automated check (a spec, a lint) can catch | the check, in the repo, with a line in the repo's `CLAUDE.md` that points to it |
    | this repo's code: ownership, naming, a pattern not to copy | the repo's `CLAUDE.md` nearest the code (the code's folder before the root's) |
    | how we work, in any repo: challenge, plan, ship, review, commits | the skill file whose step makes that decision (`~/.claude/skills/…`, dotfiles) |
    | a fact about a project, not a rule | the vault project files (`projects/<name>/`) |
 
    A lesson about this repo's code goes to the repo even when a skill could hold it: the team's agents read the repo, not our skills. Never the per-repo auto-memory: it is recalled by description, not at the decision.
-5. **Show the user** a table: comment (link), reviewer, fix count, lesson / preference / repeat, draft rule, home. The user keeps, rewords or cuts. Nothing is written before.
+5. **Show the user** a table: comment (link), reviewer, fix count, lesson / preference / repeat, draft rule (or the ledger line alone), home (a check, a file, or `—`). The user keeps, rewords or cuts. Nothing is written before.
 6. **Apply what was kept**:
    - dotfiles skills: edited and committed (`commit` skill), pushed after a fresh-eyes review subagent (global `CLAUDE.md`);
-   - repo rules: each rule alone, in the next PR whose diff the rule governs, or in a PR of its own, added by that project's session (Loïc, apistration#641: « mieux vaut l'ajouter seul, dans la PR qui le rencontre »); a repo where the user is the sole reviewer still goes through a PR the user merges;
-   - ledger: one row per new lesson, the PR added to the Repeats cell of a repeat, committed in the vault.
+   - repo rules and checks: each one alone, in the next PR whose diff the rule governs, or in a PR of its own, added by that project's session (Loïc, apistration#641: « mieux vaut l'ajouter seul, dans la PR qui le rencontre »); a repo where the user is the sole reviewer still goes through a PR the user merges;
+   - ledger: one row per new lesson, the PR added to the Repeats cell of a repeat, a `—` Home replaced by the rule's home once it is written, committed in the vault.
 
 ## Ledger row
 
 ```
-| <date> | <repo>#<n> (<reviewer>) | <the lesson, one line> | <home file> | <repo>#<n>, <repo>#<n> |
+| <date> | <repo>#<n> (<reviewer>) | <the lesson, one line> | <home file, or — until it repeats> | <repo>#<n>, <repo>#<n> |
 ```
 
 A page review: the PR it reviews, with the page link after the reviewer.
 
-The Repeats cell lists the PRs where the same miss came back. A `since` run also reads, for each PR of its window, the `review-round-*.md` files in the main checkout's `.notes/<branch>/` (`git worktree list` gives it; the branch is the PR's `headRefName`, its prefix before `/` stripped), and the rounds of those branches deleted since the window's start, from the vault (`<name>`: the last folder of the path in `.claude/project-lead`): `git -C ~/Documents/mylife_in_a_vault log --since=<date> --diff-filter=D --format=%h --name-only -- 'projects/<name>/tech/*/review-round-*.md'`, then `git -C ~/Documents/mylife_in_a_vault show <hash>^:<path>`; those deleted and not yet committed: `git -C ~/Documents/mylife_in_a_vault ls-files --deleted -- '<same pathspec>'`, then `show HEAD:<path>`: each `rule` row, whatever its severity, adds its PR there, the rule and its file read from the row's § Details line; a missed rule with no row gets one. Two PRs in it: the next `/learn` flags the rule, to move or rewrite.
+The Repeats cell lists the PRs where the same miss came back. A `since` run also reads, for each PR of its window, the `review-round-*.md` files in the main checkout's `.notes/<branch>/` (`git worktree list` gives it; the branch is the PR's `headRefName`, its prefix before `/` stripped), and the rounds of those branches deleted since the window's start, from the vault (`<name>`: the last folder of the path in `.claude/project-lead`): `git -C ~/Documents/mylife_in_a_vault log --since=<date> --diff-filter=D --format=%h --name-only -- 'projects/<name>/tech/*/review-round-*.md'`, then `git -C ~/Documents/mylife_in_a_vault show <hash>^:<path>`; those deleted and not yet committed: `git -C ~/Documents/mylife_in_a_vault ls-files --deleted -- '<same pathspec>'`, then `show HEAD:<path>`: each `rule` row, whatever its severity, adds its PR there, the rule and its file read from the row's § Details line; a missed rule with no row gets one. Two PRs in it after the rule was written: the next `/learn` flags the rule, to become a check when one can catch the miss, else to move or rewrite.
 
 ## Rules
 
