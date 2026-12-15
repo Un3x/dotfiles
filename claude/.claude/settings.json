@@ -206,7 +206,7 @@
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "medium",
-  "advisorModel": "fable",
+  "advisorModel": "opus",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
