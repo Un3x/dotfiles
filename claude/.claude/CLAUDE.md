@@ -16,7 +16,7 @@
   - Check, both ways: only the exit code of `hc exec --on <machine> -i cmp -s - <path> < <file>`. It also catches a pull over 8 MB, which hc cuts with exit code 0.
 - A log command handed to the user takes a time window around the event (`grep -B 40 -A 5 "<hh:mm>"`), never a keyword filter: the filter drops the line that gives the cause.
 - `sudo` fails through `!` (no terminal): first look for a way without it (a container, `docker compose exec -u`); else hand the command for a terminal tab.
-- A command handed to the user to store a secret works the first time: it names the machine, prompts for the value, writes the file with mode 600, prints « saved », and never prints the value.
+- A command handed to the user works the first time: it names the machine, runs from any folder, brings or names every file it needs, and the session checked just before what it needs (a mount, a lock, a prompt). One that stores a secret also prompts for the value, writes the file with mode 600, prints « saved », and never prints the value.
 - A command handed to the user for a console or psql comes in short lines (under ~60 characters), each broken where the language accepts a newline (one keyword argument per line, one SQL clause per line): the terminal copy keeps a wrapped line's newline, which breaks the command mid-token.
 
 ## Commit Conventions
