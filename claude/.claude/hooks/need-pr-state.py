@@ -16,7 +16,7 @@ LINK_TARGET = re.compile(r"\]\([^)]*\)|https?://\S+")
 WAITS_ON_REVIEW = re.compile(r"\breviews?\b|relecture|\brelire\b|\brevue\b", re.IGNORECASE)
 MAX_PRS = 6
 POINTS_BACK = re.compile(
-    r"\bmy (earlier|last|previous) (message|reply|turn)\b|\bmy message above\b|\bstill open from before\b|\bsame as last time\b"
+    r"\bmy (earlier|last|previous) (message|reply|answer|turn)\b|\bmy message above\b|\bstill open from before\b|\bsame as last time\b"
     r"|\bmon (dernier|précédent) message\b|\bmon message précédent\b|\bma (dernière|précédente) réponse\b|\bma réponse précédente\b",
     re.IGNORECASE,
 )
