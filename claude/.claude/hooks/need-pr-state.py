@@ -15,7 +15,11 @@ PR_URL = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/pull/\d+")
 LINK_TARGET = re.compile(r"\]\([^)]*\)|https?://\S+")
 WAITS_ON_REVIEW = re.compile(r"\breviews?\b|relecture|\brelire\b|\brevue\b", re.IGNORECASE)
 MAX_PRS = 6
-POINTS_BACK = re.compile(r"\b(earlier|last|previous) message\b|\bmy message above\b|\bfrom before\b", re.IGNORECASE)
+POINTS_BACK = re.compile(
+    r"\bmy (earlier|last|previous) (message|reply|turn)\b|\bmy message above\b|\bopen from before\b|\bsame as last time\b"
+    r"|\bmon (dernier|précédent) message\b|\bma (dernière|précédente) réponse\b",
+    re.IGNORECASE,
+)
 CARRIES_CONTENT = re.compile(r"`|\]\(|https?://")
 
 
@@ -58,10 +62,15 @@ def problem(url, waits_on_review, pr):
 
 
 def pointing_back(message):
-    return [
-        line.strip() for line in message.splitlines()
-        if any(icon in line for icon in ICONS) and POINTS_BACK.search(line) and not CARRIES_CONTENT.search(line)
-    ]
+    lines = message.splitlines()
+    found = []
+    for i, line in enumerate(lines):
+        if not any(icon in line for icon in ICONS) or not POINTS_BACK.search(line) or CARRIES_CONTENT.search(line):
+            continue
+        following = next((l for l in lines[i + 1:] if l.strip()), "")
+        if not following.lstrip().startswith("```"):
+            found.append(line.strip())
+    return found
 
 
 def main():
@@ -69,22 +78,19 @@ def main():
     if hook.get("stop_hook_active"):
         return
     message = hook.get("last_assistant_message") or ""
+    reasons = []
     back = pointing_back(message)
     if back:
-        reason = "A need line points to an earlier message instead of carrying its content: " + " | ".join(back) + " Write the question, the command or what to read out in this message."
-        print(json.dumps({"decision": "block", "reason": reason}))
-        return
-    if not shutil.which("gh"):
-        return
-    links = need_links(message)
-    if not links:
-        return
-    with ThreadPoolExecutor(max_workers=len(links)) as pool:
-        states = dict(zip(links, pool.map(pr_state, links)))
-    found = [p for url, waits in links.items() if (p := problem(url, waits, states[url]))]
-    if found:
-        reason = " ".join(found) + " Read each PR again (`gh pr view`), then rewrite the message: a need already met gets one line that says so, and goes."
-        print(json.dumps({"decision": "block", "reason": reason}))
+        reasons.append("A need line points to an earlier message instead of carrying its content: " + " | ".join(back) + " Write the question, the command or what to read out in this message.")
+    links = need_links(message) if shutil.which("gh") else {}
+    if links:
+        with ThreadPoolExecutor(max_workers=len(links)) as pool:
+            states = dict(zip(links, pool.map(pr_state, links)))
+        found = [p for url, waits in links.items() if (p := problem(url, waits, states[url]))]
+        if found:
+            reasons.append(" ".join(found) + " Read each PR again (`gh pr view`), then rewrite the message: a need already met gets one line that says so, and goes.")
+    if reasons:
+        print(json.dumps({"decision": "block", "reason": " ".join(reasons)}))
 
 
 try:
