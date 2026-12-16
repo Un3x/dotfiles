@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Stop hook: blocks a turn whose need line (❓ 👀 ▶️ ⏳) links a GitHub PR already merged or closed,
-# or whose ⏳ line says a PR waits on a review when no review is requested and it has no review, or is already approved.
+# or whose ⏳ line says a PR waits on a review when no review is requested and it has no review, or is already approved,
+# or whose need line points to an earlier message for its content and carries no code or link itself.
 # Reads the hook input on stdin; asks GitHub through `gh`. Wired in settings.json under Stop. Any failure lets the stop through.
 import json
 import re
@@ -14,6 +15,8 @@ PR_URL = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/pull/\d+")
 LINK_TARGET = re.compile(r"\]\([^)]*\)|https?://\S+")
 WAITS_ON_REVIEW = re.compile(r"\breviews?\b|relecture|\brelire\b|\brevue\b", re.IGNORECASE)
 MAX_PRS = 6
+POINTS_BACK = re.compile(r"\b(earlier|last|previous) message\b|\bmy message above\b|\bfrom before\b", re.IGNORECASE)
+CARRIES_CONTENT = re.compile(r"`|\]\(|https?://")
 
 
 def pr_state(url):
@@ -54,11 +57,26 @@ def problem(url, waits_on_review, pr):
     return None
 
 
+def pointing_back(message):
+    return [
+        line.strip() for line in message.splitlines()
+        if any(icon in line for icon in ICONS) and POINTS_BACK.search(line) and not CARRIES_CONTENT.search(line)
+    ]
+
+
 def main():
     hook = json.load(sys.stdin)
-    if hook.get("stop_hook_active") or not shutil.which("gh"):
+    if hook.get("stop_hook_active"):
         return
-    links = need_links(hook.get("last_assistant_message") or "")
+    message = hook.get("last_assistant_message") or ""
+    back = pointing_back(message)
+    if back:
+        reason = "A need line points to an earlier message instead of carrying its content: " + " | ".join(back) + " Write the question, the command or what to read out in this message."
+        print(json.dumps({"decision": "block", "reason": reason}))
+        return
+    if not shutil.which("gh"):
+        return
+    links = need_links(message)
     if not links:
         return
     with ThreadPoolExecutor(max_workers=len(links)) as pool:
